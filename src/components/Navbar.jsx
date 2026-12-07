@@ -1,8 +1,13 @@
-import React from 'react'
+import React, { useContext } from 'react'
 import { PiHandbagSimpleFill } from 'react-icons/pi'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
+import { AppContext } from '../context/AppContext'
 
 const Navbar = () => {
+
+    const {cart} = useContext(AppContext)
+    const navigate = useNavigate()
+
   return (
     <>
         <div className='fixed w-full z-99 bg-[#090909]'>
@@ -22,8 +27,11 @@ const Navbar = () => {
                         CONTECT
                     </Link>
                 </div>
-                <div className='text-[#FB2C36] text-3xl px-40'>
-                    <PiHandbagSimpleFill />
+                <div className='text-[#FB2C36] text-3xl px-40 relative'>
+                    <PiHandbagSimpleFill onClick={()=> navigate("/cart")}/>
+                    <div className="absolute h-4 w-4 rounded-full bg-red-500 -top-2 right-37 text-white font-semibold text-[12px]">
+                        {cart.length}
+                    </div>
                 </div>
             </nav>
         </div>

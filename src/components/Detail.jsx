@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useContext, useState } from 'react'
 import { useParams } from 'react-router-dom'
 import Data from '../assets/assets'
 import { FaCheckCircle, FaMinus, FaPlus } from 'react-icons/fa'
@@ -7,6 +7,7 @@ import { IoCart } from 'react-icons/io5'
 import { FiMinus, FiPlus } from 'react-icons/fi'
 import Button from '../ui/Button'
 import Products from '../ui/Products'
+import { AppContext } from '../context/AppContext'
 
 const Detail = () => {
   
@@ -15,9 +16,15 @@ const Detail = () => {
 
   //   const [selectimg,setselectimg]= useState(0)
 
+  const {AddCart, cart, DecreseCart} = useContext(AppContext)
+
+  
+
   const {id}=useParams()
   const item = Data.find((e)=>e.id==id)
   const [selectimg,setselectimg]= useState(0)
+
+  let Qty = cart.find((p)=> p.id == id)
 
 
   return (
@@ -63,13 +70,13 @@ const Detail = () => {
 
               <div className='flex gap-5 items-center'>
                 <div className='grid grid-cols-3 w-40 mt-5 font-bold py-2 px-2 text-xl'>
-                    <div className='px-3 items-center justify-center py-3 border border-white text-white hover:bg-gray-800'><FiMinus /></div>
-                    <div className='px-4 items-center py-2 border border-white text-black bg-white'>1</div>
-                    <div className='px-3 items-center py-3 border border-white text-white hover:bg-gray-800'><FiPlus /></div>
+                    <div className='px-3 items-center justify-center py-3 border border-white text-white hover:bg-gray-800' onClick={()=> Qty?.quantity? DecreseCart(item) : null} ><FiMinus /></div>
+                    <div className='px-4 items-center py-2 border border-white text-black bg-white'>{Qty?.quantity ? Qty?.quantity : 1}</div>
+                    <div className='px-3 items-center py-3 border border-white text-white hover:bg-gray-800' onClick={()=>Qty?.quantity ? AddCart(item) : null }><FiPlus /></div>
                 </div>
 
-                <div className=" mt-5">
-                  <Button text={"ADD TO CART"} />
+                <div className=" mt-5" onClick={()=> AddCart(item)}>
+                  <Button text={"ADD TO CART"}  />
                 </div>
               </div>
 

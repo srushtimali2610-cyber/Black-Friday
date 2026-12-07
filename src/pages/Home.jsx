@@ -126,7 +126,7 @@ const Home = () => {
                   <Button text={"SHOP NOW"} />
                 </div>
               </div>
-              <div className="w-40 h-45 mt-27 sm:hidden md:block">
+              <div className="w-40 h-45 mt-27 md:hidden lg:block">
                 <img src="https://websitedemos.net/black-friday-04/wp-content/uploads/sites/1419/2023/11/image.jpg" alt="" className='rounded-sm h-full' />
               </div>
               <div className="w-100">
